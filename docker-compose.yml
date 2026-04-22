@@ -1,0 +1,9 @@
+services:
+  nginx:
+    image: nginx:1.30.0
+    container_name: nginx-full-log
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./full_logs.js:/etc/nginx/njs/full_logs.js:ro
+    ports:
+      - "8080:80"
